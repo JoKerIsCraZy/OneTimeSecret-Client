@@ -28,7 +28,7 @@ jobs:
       # its body each time a PR lands. commitish is pinned to main so
       # PR-triggered runs do not point the draft at refs/pull/N/merge
       # (the Releases API responds 422 in that case).
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v8
         with:
           config-name: release-drafter.yml
           commitish: refs/heads/main
@@ -41,7 +41,7 @@ jobs:
       # Only runs on PR events — on push:main there is no PR object to
       # label, and the action would fail with "Event type is wrong".
       - if: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}
-        uses: release-drafter/release-drafter/autolabeler@v7
+        uses: release-drafter/release-drafter/autolabeler@v8
         with:
           config-name: release-drafter.yml
         env:
